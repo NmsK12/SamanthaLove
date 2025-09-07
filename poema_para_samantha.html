@@ -1,0 +1,1498 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Mi Hermosa Samantha - Con amor eterno de Ziat</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;600;700&family=Poppins:wght@300;400;500;600&family=Great+Vibes&family=Sacramento&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 25%, #fecfef 50%, #fecfef 75%, #ff9a9e 100%);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Corazones flotantes */
+        .hearts {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .heart {
+            position: absolute;
+            color: #ff6b9d;
+            font-size: 20px;
+            animation: floatHeart 8s linear infinite;
+            opacity: 0.7;
+        }
+
+        @keyframes floatHeart {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.7;
+            }
+            90% {
+                opacity: 0.7;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Pétalos de rosa */
+        .petals {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .petal {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background: linear-gradient(45deg, #ff9a9e, #fecfef);
+            border-radius: 50% 0;
+            animation: floatPetal 12s linear infinite;
+        }
+
+        @keyframes floatPetal {
+            0% {
+                transform: translateY(-100px) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.8;
+            }
+            90% {
+                opacity: 0.8;
+            }
+            100% {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Estrellas animadas de fondo */
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle 3s infinite;
+            box-shadow: 0 0 10px rgba(255, 255, 255, 0.8);
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.2); }
+        }
+
+        /* Contenedor principal */
+        .container {
+            position: relative;
+            z-index: 2;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Portada de la carta */
+        .letter-cover {
+            position: relative;
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 50%, #ff9a9e 100%);
+            border-radius: 20px;
+            box-shadow: 0 30px 60px rgba(255, 105, 180, 0.3);
+            border: 3px solid rgba(255, 255, 255, 0.4);
+            backdrop-filter: blur(15px);
+            min-height: 80vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.8s ease;
+            transform-origin: center;
+        }
+
+        .letter-cover:hover {
+            transform: scale(1.02);
+            box-shadow: 0 35px 70px rgba(255, 105, 180, 0.4);
+        }
+
+        .letter-cover h2 {
+            font-family: 'Great Vibes', cursive;
+            font-size: 4rem;
+            color: white;
+            text-shadow: 3px 3px 6px rgba(255, 105, 180, 0.8);
+            margin-bottom: 20px;
+            animation: titleGlow 3s ease-in-out infinite alternate;
+        }
+
+        .letter-cover p {
+            font-family: 'Sacramento', cursive;
+            font-size: 2rem;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(255, 105, 180, 0.6);
+            margin-bottom: 30px;
+        }
+
+        .open-instruction {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.2rem;
+            color: white;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+            background: rgba(255, 255, 255, 0.2);
+            padding: 15px 30px;
+            border-radius: 25px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        /* Carta interactiva */
+        .letter-container {
+            position: relative;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            box-shadow: 0 30px 60px rgba(255, 105, 180, 0.3);
+            border: 3px solid rgba(255, 255, 255, 0.4);
+            backdrop-filter: blur(15px);
+            overflow: hidden;
+            min-height: 80vh;
+            display: none;
+            animation: letterOpen 1.5s ease-in-out;
+        }
+
+        .letter-container.open {
+            display: block;
+        }
+
+        @keyframes letterOpen {
+            0% {
+                opacity: 0;
+                transform: scale(0.8) rotateY(-15deg);
+            }
+            50% {
+                opacity: 0.7;
+                transform: scale(1.05) rotateY(5deg);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1) rotateY(0deg);
+            }
+        }
+
+        /* Páginas de la carta */
+        .letter-page {
+            display: none;
+            padding: 60px 40px;
+            min-height: 70vh;
+            position: relative;
+        }
+
+        .letter-page.active {
+            display: block;
+            animation: fadeInPage 0.8s ease-in-out;
+        }
+
+        @keyframes fadeInPage {
+            from {
+                opacity: 0;
+                transform: translateX(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        /* Navegación */
+        .page-navigation {
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            display: flex;
+            gap: 10px;
+            z-index: 10;
+        }
+
+        .nav-arrow {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #ff6b9d, #e84393);
+            border: none;
+            border-radius: 50%;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(255, 105, 180, 0.4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .nav-arrow:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 25px rgba(255, 105, 180, 0.6);
+        }
+
+        .nav-arrow:disabled {
+            opacity: 0.3;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* Indicador de página */
+        .page-indicator {
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            display: flex;
+            gap: 8px;
+            z-index: 10;
+        }
+
+        .page-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(255, 105, 180, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .page-dot.active {
+            background: #ff6b9d;
+            transform: scale(1.2);
+        }
+
+        /* Header con múltiples imágenes de fondo */
+        .header {
+            text-align: center;
+            padding: 80px 20px;
+            background: 
+                linear-gradient(rgba(255, 182, 193, 0.3), rgba(255, 192, 203, 0.3)),
+                url('imagenes/red-dead-redemption-2-arthur-abigail-journal-entry-detail.avif');
+            background-size: cover;
+            background-position: center 10%;
+            border-radius: 30px;
+            margin-bottom: 50px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 25px 50px rgba(255, 105, 180, 0.3);
+            border: 3px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            width: 120px;
+            height: 120px;
+            background: url('imagenes/Cartoon-Hello-Kitty-Transparent-Background-PNG.png');
+            background-size: contain;
+            background-repeat: no-repeat;
+            opacity: 0.6;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .header::after {
+            content: '';
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            width: 100px;
+            height: 100px;
+            background: url('imagenes/imagenes-sin-fondo-hello-kitty.png');
+            background-size: contain;
+            background-repeat: no-repeat;
+            opacity: 0.5;
+            animation: float 6s ease-in-out infinite reverse;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-15px) rotate(5deg); }
+        }
+
+        .header h1 {
+            font-family: 'Great Vibes', cursive;
+            font-size: 5rem;
+            color: white;
+            text-shadow: 3px 3px 6px rgba(255, 105, 180, 0.8), 0 0 20px rgba(255, 255, 255, 0.5);
+            margin-bottom: 20px;
+            animation: fadeInUp 1.5s ease-out, glow 2s ease-in-out infinite alternate;
+            position: relative;
+            z-index: 3;
+        }
+
+        .header p {
+            font-family: 'Sacramento', cursive;
+            font-size: 2.5rem;
+            color: #fff;
+            text-shadow: 2px 2px 4px rgba(255, 105, 180, 0.6), 0 0 15px rgba(255, 255, 255, 0.4);
+            animation: fadeInUp 1.5s ease-out 0.5s both;
+            position: relative;
+            z-index: 3;
+        }
+
+        @keyframes glow {
+            from { text-shadow: 3px 3px 6px rgba(255, 105, 180, 0.8), 0 0 20px rgba(255, 255, 255, 0.5); }
+            to { text-shadow: 3px 3px 6px rgba(255, 105, 180, 1), 0 0 30px rgba(255, 255, 255, 0.8), 0 0 40px rgba(255, 105, 180, 0.6); }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Sección del poema con múltiples fondos */
+        .poem-section {
+            background: 
+                linear-gradient(135deg, rgba(255, 255, 255, 0.9), rgba(255, 240, 245, 0.9)),
+                url('imagenes/descargar.png');
+            background-size: cover, 200px;
+            background-position: center, top right;
+            background-repeat: no-repeat, no-repeat;
+            border-radius: 30px;
+            padding: 80px 50px;
+            margin-bottom: 50px;
+            box-shadow: 0 30px 60px rgba(255, 105, 180, 0.2), inset 0 0 50px rgba(255, 255, 255, 0.3);
+            position: relative;
+            backdrop-filter: blur(15px);
+            border: 2px solid rgba(255, 255, 255, 0.4);
+        }
+
+        .poem-section::before {
+            content: '';
+            position: absolute;
+            top: -30px;
+            right: -30px;
+            width: 150px;
+            height: 150px;
+            background: url('imagenes/imagenes-sin-fondo-hello-kitty.png');
+            background-size: contain;
+            background-repeat: no-repeat;
+            opacity: 0.3;
+            animation: rotate 25s linear infinite;
+        }
+
+        .poem-section::after {
+            content: '';
+            position: absolute;
+            bottom: -40px;
+            left: -40px;
+            width: 120px;
+            height: 120px;
+            background: url('imagenes/Cartoon-Hello-Kitty-Transparent-Background-PNG.png');
+            background-size: contain;
+            background-repeat: no-repeat;
+            opacity: 0.2;
+            animation: rotate 30s linear infinite reverse;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg) scale(1); }
+            50% { transform: rotate(180deg) scale(1.1); }
+            to { transform: rotate(360deg) scale(1); }
+        }
+
+        .poem-title {
+            font-family: 'Great Vibes', cursive;
+            font-size: 4rem;
+            color: #e84393;
+            text-align: center;
+            margin-bottom: 50px;
+            position: relative;
+            text-shadow: 2px 2px 4px rgba(232, 67, 147, 0.3);
+            animation: titleGlow 3s ease-in-out infinite alternate;
+        }
+
+        .poem-title::before {
+            content: '💖';
+            position: absolute;
+            left: -60px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 3rem;
+            animation: heartbeat 1.5s ease-in-out infinite;
+        }
+
+        .poem-title::after {
+            content: '💕';
+            position: absolute;
+            right: -60px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 3rem;
+            animation: heartbeat 1.5s ease-in-out infinite 0.3s;
+        }
+
+        @keyframes titleGlow {
+            from { text-shadow: 2px 2px 4px rgba(232, 67, 147, 0.3), 0 0 10px rgba(255, 105, 180, 0.3); }
+            to { text-shadow: 2px 2px 4px rgba(232, 67, 147, 0.6), 0 0 20px rgba(255, 105, 180, 0.6), 0 0 30px rgba(255, 105, 180, 0.4); }
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: translateY(-50%) scale(1); }
+            50% { transform: translateY(-50%) scale(1.3); }
+        }
+
+        .poem {
+            font-family: 'Sacramento', cursive;
+            font-size: 2.2rem;
+            line-height: 2.5;
+            color: #2d3436;
+            text-align: center;
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        .poem .verse {
+            margin-bottom: 40px;
+            opacity: 0;
+            animation: fadeInStagger 1.5s ease-out forwards;
+            position: relative;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .poem .verse:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(255, 105, 180, 0.2);
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .poem .verse:nth-child(1) { animation-delay: 0.8s; }
+        .poem .verse:nth-child(2) { animation-delay: 1.3s; }
+        .poem .verse:nth-child(3) { animation-delay: 1.8s; }
+        .poem .verse:nth-child(4) { animation-delay: 2.3s; }
+        .poem .verse:nth-child(5) { animation-delay: 2.8s; }
+
+        @keyframes fadeInStagger {
+            from {
+                opacity: 0;
+                transform: translateX(-50px) scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0) scale(1);
+            }
+        }
+
+        .highlight {
+            color: #e84393;
+            font-weight: 600;
+            text-shadow: 2px 2px 4px rgba(232, 67, 147, 0.4);
+            animation: highlightPulse 2s ease-in-out infinite;
+        }
+
+        @keyframes highlightPulse {
+            0%, 100% { text-shadow: 2px 2px 4px rgba(232, 67, 147, 0.4); }
+            50% { text-shadow: 2px 2px 4px rgba(232, 67, 147, 0.8), 0 0 15px rgba(232, 67, 147, 0.3); }
+        }
+
+        /* Página de imagen individual */
+        .image-page {
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 60vh;
+        }
+
+        .image-page img {
+            max-width: 100%;
+            max-height: 400px;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(255, 105, 180, 0.3);
+            margin-bottom: 30px;
+            transition: all 0.3s ease;
+        }
+
+        .image-page img:hover {
+            transform: scale(1.05);
+            box-shadow: 0 25px 50px rgba(255, 105, 180, 0.4);
+        }
+
+        .image-quote {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.9), rgba(255, 240, 245, 0.9));
+            border-radius: 20px;
+            padding: 30px;
+            margin: 0 auto;
+            max-width: 600px;
+            box-shadow: 0 15px 35px rgba(255, 105, 180, 0.2);
+            border: 2px solid rgba(255, 105, 180, 0.3);
+            backdrop-filter: blur(10px);
+        }
+
+        .image-quote h3 {
+            font-family: 'Great Vibes', cursive;
+            font-size: 2.5rem;
+            color: #e84393;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(255, 255, 255, 0.8);
+        }
+
+        .image-quote p {
+            font-family: 'Sacramento', cursive;
+            font-size: 1.6rem;
+            color: #2d3436;
+            line-height: 1.6;
+            text-shadow: 1px 1px 2px rgba(255, 255, 255, 0.6);
+        }
+
+        /* Sección de cierre mejorada */
+        .closing {
+            text-align: center;
+            padding: 60px 40px;
+            background: 
+                linear-gradient(135deg, rgba(255, 236, 210, 0.9), rgba(252, 182, 159, 0.9)),
+                url('imagenes/red-dead-redemption-2-arthur-abigail-journal-entry-detail.avif');
+            background-size: cover, 300px;
+            background-position: center, top left;
+            background-repeat: no-repeat, no-repeat;
+            border-radius: 30px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 25px 50px rgba(255, 105, 180, 0.3);
+            border: 3px solid rgba(255, 255, 255, 0.4);
+            backdrop-filter: blur(10px);
+        }
+
+        .closing::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('imagenes/1_IaUitIPpt5G0nXCawBsMzw.jpg');
+            background-size: cover;
+            background-position: center;
+            opacity: 0.15;
+            filter: blur(2px);
+        }
+
+        .closing::after {
+            content: '';
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            width: 80px;
+            height: 80px;
+            background: url('imagenes/images.jpeg');
+            background-size: cover;
+            background-position: center;
+            border-radius: 50%;
+            opacity: 0.3;
+            animation: float 4s ease-in-out infinite;
+        }
+
+        .closing h3 {
+            font-family: 'Great Vibes', cursive;
+            font-size: 3.5rem;
+            color: #2d3436;
+            margin-bottom: 30px;
+            position: relative;
+            z-index: 2;
+            text-shadow: 2px 2px 4px rgba(255, 255, 255, 0.8);
+            animation: titleGlow 3s ease-in-out infinite alternate;
+        }
+
+        .closing p {
+            font-family: 'Sacramento', cursive;
+            font-size: 1.8rem;
+            color: #636e72;
+            position: relative;
+            z-index: 2;
+            margin-bottom: 20px;
+            text-shadow: 1px 1px 2px rgba(255, 255, 255, 0.6);
+        }
+
+        .signature {
+            font-family: 'Great Vibes', cursive;
+            font-size: 3rem;
+            color: #e84393;
+            margin-top: 30px;
+            position: relative;
+            z-index: 2;
+            animation: signatureGlow 2s ease-in-out infinite alternate;
+            text-shadow: 2px 2px 4px rgba(232, 67, 147, 0.3);
+        }
+
+        @keyframes signatureGlow {
+            from { 
+                text-shadow: 2px 2px 4px rgba(232, 67, 147, 0.3), 0 0 10px rgba(255, 105, 180, 0.3); 
+            }
+            to { 
+                text-shadow: 2px 2px 4px rgba(232, 67, 147, 0.6), 0 0 25px rgba(255, 105, 180, 0.8), 0 0 35px rgba(255, 105, 180, 0.6); 
+            }
+        }
+
+        /* Sección de declaración */
+        .confession-section {
+            text-align: center;
+            padding: 60px 40px;
+            background: 
+                linear-gradient(135deg, rgba(255, 182, 193, 0.9), rgba(255, 192, 203, 0.9)),
+                url('imagenes/descargar.png');
+            background-size: cover, 200px;
+            background-position: center, bottom right;
+            background-repeat: no-repeat, no-repeat;
+            border-radius: 30px;
+            margin-bottom: 50px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 25px 50px rgba(255, 105, 180, 0.3);
+            border: 3px solid rgba(255, 255, 255, 0.4);
+            backdrop-filter: blur(10px);
+        }
+
+        .confession-section h3 {
+            font-family: 'Great Vibes', cursive;
+            font-size: 3.5rem;
+            color: #e84393;
+            margin-bottom: 30px;
+            text-shadow: 2px 2px 4px rgba(255, 255, 255, 0.8);
+            animation: titleGlow 3s ease-in-out infinite alternate;
+        }
+
+        .confession-section p {
+            font-family: 'Sacramento', cursive;
+            font-size: 1.8rem;
+            color: #2d3436;
+            margin-bottom: 20px;
+            text-shadow: 1px 1px 2px rgba(255, 255, 255, 0.6);
+        }
+
+        .question-box {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 25px;
+            padding: 40px;
+            margin: 40px auto;
+            max-width: 500px;
+            box-shadow: 0 15px 35px rgba(255, 105, 180, 0.3);
+            border: 2px solid rgba(255, 105, 180, 0.5);
+        }
+
+        .question-box h4 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.5rem;
+            color: #e84393;
+            margin-bottom: 30px;
+            text-shadow: 2px 2px 4px rgba(232, 67, 147, 0.3);
+        }
+
+        .buttons-container {
+            display: flex;
+            gap: 30px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .yes-btn, .no-btn {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 600;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .yes-btn {
+            background: linear-gradient(135deg, #ff6b9d, #e84393);
+            color: white;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+        }
+
+        .yes-btn:hover {
+            transform: translateY(-5px) scale(1.1);
+            box-shadow: 0 15px 35px rgba(255, 105, 180, 0.4);
+            animation: yesPulse 0.6s ease-in-out;
+        }
+
+        .no-btn {
+            background: linear-gradient(135deg, #ddd, #bbb);
+            color: #666;
+        }
+
+        .no-btn:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+        }
+
+        @keyframes yesPulse {
+            0% { transform: translateY(-5px) scale(1.1); }
+            50% { transform: translateY(-5px) scale(1.2); }
+            100% { transform: translateY(-5px) scale(1.1); }
+        }
+
+        .response-message {
+            margin-top: 30px;
+            padding: 20px;
+            border-radius: 15px;
+            font-family: 'Sacramento', cursive;
+            font-size: 2rem;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.5s ease;
+        }
+
+        .response-message.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .response-message.yes {
+            background: linear-gradient(135deg, rgba(76, 175, 80, 0.2), rgba(139, 195, 74, 0.2));
+            color: #2e7d32;
+            border: 2px solid rgba(76, 175, 80, 0.5);
+        }
+
+        .response-message.no {
+            background: linear-gradient(135deg, rgba(244, 67, 54, 0.2), rgba(229, 57, 53, 0.2));
+            color: #c62828;
+            border: 2px solid rgba(244, 67, 54, 0.5);
+        }
+
+        /* Sección de disculpa */
+        .apology-section {
+            text-align: center;
+            padding: 50px 40px;
+            margin-bottom: 40px;
+        }
+
+        .apology-section h3 {
+            font-family: 'Great Vibes', cursive;
+            font-size: 3rem;
+            color: #e84393;
+            margin-bottom: 30px;
+            text-shadow: 2px 2px 4px rgba(255, 255, 255, 0.8);
+            animation: titleGlow 3s ease-in-out infinite alternate;
+        }
+
+        .apology-box {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.9), rgba(255, 240, 245, 0.9));
+            border-radius: 25px;
+            padding: 40px;
+            margin: 0 auto;
+            max-width: 600px;
+            box-shadow: 0 20px 40px rgba(255, 105, 180, 0.2);
+            border: 2px solid rgba(255, 105, 180, 0.3);
+            backdrop-filter: blur(10px);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .apology-box::before {
+            content: '';
+            position: absolute;
+            top: -20px;
+            right: -20px;
+            width: 80px;
+            height: 80px;
+            background: url('imagenes/Cartoon-Hello-Kitty-Transparent-Background-PNG.png');
+            background-size: contain;
+            background-repeat: no-repeat;
+            opacity: 0.2;
+            animation: float 4s ease-in-out infinite;
+        }
+
+        .apology-box p {
+            font-family: 'Sacramento', cursive;
+            font-size: 1.8rem;
+            color: #2d3436;
+            margin-bottom: 20px;
+            text-shadow: 1px 1px 2px rgba(255, 255, 255, 0.6);
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Efectos de partículas */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .particle {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 50%;
+            animation: floatParticle 8s linear infinite;
+        }
+
+        @keyframes floatParticle {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2.5rem;
+            }
+            
+            .poem {
+                font-size: 1.4rem;
+            }
+            
+            .poem-section {
+                padding: 40px 20px;
+            }
+            
+            .gallery {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Estrellas de fondo -->
+    <div class="stars" id="stars"></div>
+    
+    <!-- Corazones flotantes -->
+    <div class="hearts" id="hearts"></div>
+    
+    <!-- Pétalos de rosa -->
+    <div class="petals" id="petals"></div>
+    
+    <!-- Partículas flotantes -->
+    <div class="particles" id="particles"></div>
+
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1>Para Mi Hermosa Samantha</h1>
+            <p>Una carta de amor especial para ti</p>
+        </header>
+
+        <!-- Portada de la Carta -->
+        <div class="letter-cover" onclick="openLetter()">
+            <h2>💕 Carta de Amor 💕</h2>
+            <p>Para Mi Hermosa Samantha</p>
+            <div class="open-instruction">Haz clic para abrir mi carta de amor</div>
+        </div>
+
+        <!-- Carta Interactiva -->
+        <div class="letter-container" id="letterContainer">
+            <!-- Página 1: Imagen Ellie -->
+            <div class="letter-page active" id="page1">
+                <div class="image-page">
+                    <img src="imagenes/ellie-comparison-the-last-of-us-2-tlou2-header.avif" alt="Nuestra Aventura">
+                    <div class="image-quote">
+                        <h3>Nuestra Aventura</h3>
+                        <p>"Endure and survive" - Como Ellie, juntos superaremos cualquier desafío. Nuestro amor será inquebrantable como el de Joel y Ellie</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Página 2: Imagen RDR2 -->
+            <div class="letter-page" id="page2">
+                <div class="image-page">
+                    <img src="imagenes/ss_4ce07ae360b166f0f650e9a895a3b4b7bf15e34f.1920x1080.jpg" alt="Nuestro Mundo">
+                    <div class="image-quote">
+                        <h3>Nuestro Mundo</h3>
+                        <p>"I love you" - Como Arthur y Mary, nuestro amor será una aventura épica llena de momentos inolvidables en nuestro salvaje oeste</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Página 3: Imagen Belleza -->
+            <div class="letter-page" id="page3">
+                <div class="image-page">
+                    <img src="imagenes/images.jpeg" alt="Tu Belleza">
+                    <div class="image-quote">
+                        <h3>Tu Belleza</h3>
+                        <p>"You're beautiful, you know that?" - Tu belleza es como un paisaje de RDR2, perfecta y eterna. Eres mi amanecer más hermoso</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Página 4: Imagen Momentos -->
+            <div class="letter-page" id="page4">
+                <div class="image-page">
+                    <img src="imagenes/1_IaUitIPpt5G0nXCawBsMzw.jpg" alt="Nuestros Momentos">
+                    <div class="image-quote">
+                        <h3>Nuestros Momentos</h3>
+                        <p>"No hay nada que temer cuando el amor es verdadero" - Como Arthur y Mary, cada momento contigo será un tesoro eterno</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Página 5: Imagen Sonrisa -->
+            <div class="letter-page" id="page5">
+                <div class="image-page">
+                    <img src="imagenes/descargar.png" alt="Tu Sonrisa">
+                    <div class="image-quote">
+                        <h3>Tu Sonrisa</h3>
+                        <p>"Arriésgate a que el amor existe" - Tu sonrisa es la luz que ilumina mis días más oscuros, como el amanecer en el salvaje oeste</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Página 6: Imagen Especial -->
+            <div class="letter-page" id="page6">
+                <div class="image-page">
+                    <img src="imagenes/photo_2025-09-06_22-30-14.jpg" alt="Mi Especial">
+                    <div class="image-quote">
+                        <h3>Mi Especial</h3>
+                        <p>"You're the only thing that makes sense in this world" - Eres mi Mary Linton, mi razón de ser, mi todo, mi mundo completo</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Página 7: Poema -->
+            <div class="letter-page" id="page7">
+                <section class="poem-section">
+                    <h2 class="poem-title">Mi Corazón Te Escribe</h2>
+                    <div class="poem">
+                        <div class="verse">
+                            Hola <span class="highlight">Samantha</span>, esta es mi forma especial<br>
+                            De decirte lo que siento, de manera digital.
+                        </div>
+                        
+                        <div class="verse">
+                            En el colegio, cuando te veo pasar,<br>
+                            Mi corazón se acelera, no puedo parar.
+                        </div>
+                        
+                        <div class="verse">
+                            Como Arthur Morgan y Mary Linton,<br>
+                            Nuestro amor será eterno, sin distinción.
+                        </div>
+                        
+                        <div class="verse">
+                            "No hay nada que temer, señor Morgan.<br>
+                            Arriésgate a que el amor existe, y haz un acto de amor"
+                        </div>
+                        
+                        <div class="verse">
+                            "You're the only thing that makes sense in this world"<br>
+                            Eres mi razón de ser, mi todo, mi mundo.
+                        </div>
+                        
+                    </div>
+                </section>
+            </div>
+
+            <!-- Página 8: Cierre -->
+            <div class="letter-page" id="page8">
+                <section class="closing">
+                    <h3>Con Todo Mi Amor</h3>
+                    <p>Espero que te haya gustado mi declaración especial, mi querida <span class="highlight">Samantha</span>.</p>
+                    <p>He puesto todo mi corazón en programar esto para ti.</p>
+                    <div class="signature">Con amor eterno,<br>Ziat 💕</div>
+                </section>
+            </div>
+
+            <!-- Página 9: Disculpa -->
+            <div class="letter-page" id="page9">
+                <section class="apology-section">
+                    <h3>Una Disculpa Especial</h3>
+                    <div class="apology-box">
+                        <p>Samantha, antes de continuar, quiero disculparme contigo.</p>
+                        <p>Perdón por lo que pasó en el colegio, espero y al menos podamos ser buenos amigos.</p>
+                        <p>No quiero que eso arruine lo especial que eres para mí.</p>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Página 10: Declaración -->
+            <div class="letter-page" id="page10">
+                <section class="confession-section">
+                    <h3>Mi Declaración de Amor</h3>
+                    <p>Samantha, he estado pensando mucho en esto...</p>
+                    <p>Eres la chica más especial que conozco, y quiero que sepas lo que siento por ti.</p>
+                    <p>Como Arthur Morgan, he aprendido que "No hay nada que temer cuando el amor es verdadero".</p>
+                    <p>He creado esta página web especialmente para ti, porque eres única y mereces algo especial.</p>
+                    <p><span class="highlight">Samantha</span>, ¿quieres ser mi novia?</p>
+                    <p>Te prometo ser el mejor novio que habría.</p>
+                    
+                    <div class="question-box">
+                        <h4>¿Quieres ser mi novia?</h4>
+                        <div class="buttons-container">
+                            <button class="yes-btn" onclick="handleYes()">¡SÍ! 💕</button>
+                            <button class="no-btn" onclick="handleNo()">No 😔</button>
+                        </div>
+                    </div>
+                    
+                    <div class="response-message" id="responseMessage"></div>
+                </section>
+            </div>
+
+            <!-- Navegación -->
+            <div class="page-navigation">
+                <button class="nav-arrow" id="prevBtn" onclick="changePage(-1)">‹</button>
+                <button class="nav-arrow" id="nextBtn" onclick="changePage(1)">›</button>
+            </div>
+
+            <!-- Indicador de páginas -->
+            <div class="page-indicator">
+                <div class="page-dot active" onclick="goToPage(1)"></div>
+                <div class="page-dot" onclick="goToPage(2)"></div>
+                <div class="page-dot" onclick="goToPage(3)"></div>
+                <div class="page-dot" onclick="goToPage(4)"></div>
+                <div class="page-dot" onclick="goToPage(5)"></div>
+                <div class="page-dot" onclick="goToPage(6)"></div>
+                <div class="page-dot" onclick="goToPage(7)"></div>
+                <div class="page-dot" onclick="goToPage(8)"></div>
+                <div class="page-dot" onclick="goToPage(9)"></div>
+                <div class="page-dot" onclick="goToPage(10)"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Crear estrellas dinámicamente
+        function createStars() {
+            const starsContainer = document.getElementById('stars');
+            const numStars = 150;
+            
+            for (let i = 0; i < numStars; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                star.style.width = Math.random() * 4 + 1 + 'px';
+                star.style.height = star.style.width;
+                star.style.animationDelay = Math.random() * 3 + 's';
+                star.style.animationDuration = (Math.random() * 3 + 2) + 's';
+                starsContainer.appendChild(star);
+            }
+        }
+
+        // Crear corazones flotantes
+        function createHearts() {
+            const heartsContainer = document.getElementById('hearts');
+            const numHearts = 30;
+            
+            for (let i = 0; i < numHearts; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'heart';
+                heart.innerHTML = '💖';
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.fontSize = (Math.random() * 15 + 10) + 'px';
+                heart.style.animationDelay = Math.random() * 8 + 's';
+                heart.style.animationDuration = (Math.random() * 4 + 6) + 's';
+                heartsContainer.appendChild(heart);
+            }
+        }
+
+        // Crear pétalos de rosa
+        function createPetals() {
+            const petalsContainer = document.getElementById('petals');
+            const numPetals = 25;
+            
+            for (let i = 0; i < numPetals; i++) {
+                const petal = document.createElement('div');
+                petal.className = 'petal';
+                petal.style.left = Math.random() * 100 + '%';
+                petal.style.width = (Math.random() * 8 + 5) + 'px';
+                petal.style.height = petal.style.width;
+                petal.style.animationDelay = Math.random() * 12 + 's';
+                petal.style.animationDuration = (Math.random() * 6 + 8) + 's';
+                petalsContainer.appendChild(petal);
+            }
+        }
+
+        // Crear partículas flotantes
+        function createParticles() {
+            const particlesContainer = document.getElementById('particles');
+            const numParticles = 20;
+            
+            for (let i = 0; i < numParticles; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.width = Math.random() * 4 + 2 + 'px';
+                particle.style.height = particle.style.width;
+                particle.style.animationDelay = Math.random() * 8 + 's';
+                particle.style.animationDuration = (Math.random() * 4 + 6) + 's';
+                particlesContainer.appendChild(particle);
+            }
+        }
+
+        // Efecto de confeti al hacer clic
+        function createConfetti() {
+            const colors = ['#ff6b6b', '#4ecdc4', '#45b7d1', '#96ceb4', '#feca57', '#ff9ff3'];
+            
+            for (let i = 0; i < 50; i++) {
+                const confetti = document.createElement('div');
+                confetti.style.position = 'fixed';
+                confetti.style.width = '10px';
+                confetti.style.height = '10px';
+                confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.left = Math.random() * window.innerWidth + 'px';
+                confetti.style.top = '-10px';
+                confetti.style.zIndex = '9999';
+                confetti.style.borderRadius = '50%';
+                confetti.style.animation = `fall ${Math.random() * 3 + 2}s linear forwards`;
+                
+                document.body.appendChild(confetti);
+                
+                setTimeout(() => {
+                    confetti.remove();
+                }, 5000);
+            }
+        }
+
+        // CSS para animación de confeti
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes fall {
+                to {
+                    transform: translateY(100vh) rotate(360deg);
+                    opacity: 0;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // Inicializar efectos
+        createStars();
+        createHearts();
+        createPetals();
+        createParticles();
+
+        // Efecto de confeti al hacer clic en cualquier parte
+        document.addEventListener('click', createConfetti);
+
+        // Efecto de parallax suave
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const stars = document.getElementById('stars');
+            const hearts = document.getElementById('hearts');
+            const petals = document.getElementById('petals');
+            
+            stars.style.transform = `translateY(${scrolled * 0.3}px)`;
+            hearts.style.transform = `translateY(${scrolled * 0.2}px)`;
+            petals.style.transform = `translateY(${scrolled * 0.4}px)`;
+        });
+
+        // Efecto de música romántica (simulado con sonidos de navegador)
+        function playRomanticSound() {
+            // Crear un tono suave usando Web Audio API
+            const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+            const oscillator = audioContext.createOscillator();
+            const gainNode = audioContext.createGain();
+            
+            oscillator.connect(gainNode);
+            gainNode.connect(audioContext.destination);
+            
+            oscillator.frequency.setValueAtTime(523.25, audioContext.currentTime); // C5
+            oscillator.frequency.setValueAtTime(659.25, audioContext.currentTime + 0.5); // E5
+            oscillator.frequency.setValueAtTime(783.99, audioContext.currentTime + 1); // G5
+            
+            gainNode.gain.setValueAtTime(0.1, audioContext.currentTime);
+            gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 2);
+            
+            oscillator.start(audioContext.currentTime);
+            oscillator.stop(audioContext.currentTime + 2);
+        }
+
+        // Reproducir sonido al hacer clic
+        document.addEventListener('click', () => {
+            try {
+                playRomanticSound();
+            } catch (e) {
+                // Silenciar errores de audio
+            }
+        });
+
+        // Efecto de cursor personalizado
+        document.addEventListener('mousemove', (e) => {
+            const cursor = document.querySelector('.custom-cursor');
+            if (!cursor) {
+                const newCursor = document.createElement('div');
+                newCursor.className = 'custom-cursor';
+                newCursor.style.cssText = `
+                    position: fixed;
+                    width: 20px;
+                    height: 20px;
+                    background: radial-gradient(circle, #ff6b9d, #e84393);
+                    border-radius: 50%;
+                    pointer-events: none;
+                    z-index: 9999;
+                    transition: transform 0.1s ease;
+                    box-shadow: 0 0 20px rgba(255, 105, 180, 0.6);
+                `;
+                document.body.appendChild(newCursor);
+            }
+            
+            const cursorElement = document.querySelector('.custom-cursor');
+            cursorElement.style.left = e.clientX - 10 + 'px';
+            cursorElement.style.top = e.clientY - 10 + 'px';
+        });
+
+        // Funciones para manejar la respuesta
+        function handleYes() {
+            const responseMessage = document.getElementById('responseMessage');
+            responseMessage.innerHTML = `
+                <h4>¡¡¡SÍ!!! 💕💕💕</h4>
+                <p>¡Estoy tan feliz! ¡Ahora somos novios! 🎉</p>
+                <p>Como Arthur y Mary, nuestro amor será eterno y verdadero.</p>
+                <p>Te prometo ser el mejor novio del mundo para ti, Samantha.</p>
+                <p>¡Esto es el comienzo de nuestra gran aventura! 💖</p>
+            `;
+            responseMessage.className = 'response-message yes show';
+            
+            // Efectos especiales para cuando dice que sí
+            createCelebrationConfetti();
+            playVictorySound();
+            
+            // Ocultar los botones
+            document.querySelector('.buttons-container').style.display = 'none';
+        }
+
+        function handleNo() {
+            const responseMessage = document.getElementById('responseMessage');
+            responseMessage.innerHTML = `
+                <h4>Entiendo... 😔</h4>
+                <p>No te preocupes, Samantha. Entiendo tu decisión.</p>
+                <p>Espero que podamos seguir siendo buenos amigos.</p>
+                <p>Gracias por ser tan especial para mí. 💙</p>
+            `;
+            responseMessage.className = 'response-message no show';
+            
+            // Ocultar los botones
+            document.querySelector('.buttons-container').style.display = 'none';
+        }
+
+        // Confeti especial para cuando acepta
+        function createCelebrationConfetti() {
+            const colors = ['#ff6b9d', '#e84393', '#ff9a9e', '#fecfef', '#ffd700', '#ff69b4'];
+            
+            for (let i = 0; i < 100; i++) {
+                const confetti = document.createElement('div');
+                confetti.style.position = 'fixed';
+                confetti.style.width = '15px';
+                confetti.style.height = '15px';
+                confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.left = Math.random() * window.innerWidth + 'px';
+                confetti.style.top = '-20px';
+                confetti.style.zIndex = '9999';
+                confetti.style.borderRadius = '50%';
+                confetti.style.animation = `celebrationFall ${Math.random() * 3 + 2}s linear forwards`;
+                
+                document.body.appendChild(confetti);
+                
+                setTimeout(() => {
+                    confetti.remove();
+                }, 5000);
+            }
+        }
+
+        // Sonido de victoria
+        function playVictorySound() {
+            try {
+                const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                
+                // Crear una melodía de victoria
+                const notes = [523.25, 659.25, 783.99, 1046.50]; // C-E-G-C
+                
+                notes.forEach((note, index) => {
+                    setTimeout(() => {
+                        const oscillator = audioContext.createOscillator();
+                        const gainNode = audioContext.createGain();
+                        
+                        oscillator.connect(gainNode);
+                        gainNode.connect(audioContext.destination);
+                        
+                        oscillator.frequency.setValueAtTime(note, audioContext.currentTime);
+                        
+                        gainNode.gain.setValueAtTime(0.2, audioContext.currentTime);
+                        gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.5);
+                        
+                        oscillator.start(audioContext.currentTime);
+                        oscillator.stop(audioContext.currentTime + 0.5);
+                    }, index * 200);
+                });
+            } catch (e) {
+                // Silenciar errores de audio
+            }
+        }
+
+        // CSS para animación de confeti de celebración
+        const celebrationStyle = document.createElement('style');
+        celebrationStyle.textContent = `
+            @keyframes celebrationFall {
+                to {
+                    transform: translateY(100vh) rotate(720deg);
+                    opacity: 0;
+                }
+            }
+        `;
+        document.head.appendChild(celebrationStyle);
+
+        // Sistema de navegación de páginas
+        let currentPage = 1;
+        const totalPages = 10;
+
+        function showPage(pageNumber) {
+            // Ocultar todas las páginas
+            for (let i = 1; i <= totalPages; i++) {
+                const page = document.getElementById(`page${i}`);
+                const dot = document.querySelector(`.page-dot:nth-child(${i})`);
+                
+                if (page) page.classList.remove('active');
+                if (dot) dot.classList.remove('active');
+            }
+
+            // Mostrar la página actual
+            const currentPageElement = document.getElementById(`page${pageNumber}`);
+            const currentDot = document.querySelector(`.page-dot:nth-child(${pageNumber})`);
+            
+            if (currentPageElement) currentPageElement.classList.add('active');
+            if (currentDot) currentDot.classList.add('active');
+
+            // Actualizar botones de navegación
+            const prevBtn = document.getElementById('prevBtn');
+            const nextBtn = document.getElementById('nextBtn');
+            
+            if (prevBtn) prevBtn.disabled = pageNumber === 1;
+            if (nextBtn) nextBtn.disabled = pageNumber === totalPages;
+        }
+
+        function changePage(direction) {
+            const newPage = currentPage + direction;
+            if (newPage >= 1 && newPage <= totalPages) {
+                currentPage = newPage;
+                showPage(currentPage);
+            }
+        }
+
+        function goToPage(pageNumber) {
+            if (pageNumber >= 1 && pageNumber <= totalPages) {
+                currentPage = pageNumber;
+                showPage(currentPage);
+            }
+        }
+
+        // Navegación con teclado
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowLeft') {
+                changePage(-1);
+            } else if (e.key === 'ArrowRight') {
+                changePage(1);
+            }
+        });
+
+        // Función para abrir la carta
+        function openLetter() {
+            const cover = document.querySelector('.letter-cover');
+            const letter = document.getElementById('letterContainer');
+            
+            // Ocultar la portada con animación
+            cover.style.animation = 'fadeOut 0.8s ease-in-out forwards';
+            
+            // Mostrar la carta después de un breve delay
+            setTimeout(() => {
+                cover.style.display = 'none';
+                letter.classList.add('open');
+                showPage(1);
+            }, 800);
+        }
+
+        // CSS para animación de fade out
+        const fadeOutStyle = document.createElement('style');
+        fadeOutStyle.textContent = `
+            @keyframes fadeOut {
+                from {
+                    opacity: 1;
+                    transform: scale(1);
+                }
+                to {
+                    opacity: 0;
+                    transform: scale(0.8);
+                }
+            }
+        `;
+        document.head.appendChild(fadeOutStyle);
+
+        // Inicializar la primera página (solo cuando se abra la carta)
+        // showPage(1); // Comentado porque ahora se llama desde openLetter()
+    </script>
+</body>
+</html>
+
